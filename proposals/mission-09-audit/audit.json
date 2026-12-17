@@ -1,0 +1,172 @@
+{
+  "archive_sha256": "3a1849ed32ed9e220c730f48a7fc987d0568911cbdc644c0efa4b4a0f6b3cf6c",
+  "files": {
+    "ACCEPTANCE_CASES.json": "bfdea963f798ff5898fc4cee93781609ef6d45c5e65eb881f19bbf75020f2ac1",
+    "CONTRACT_PROPOSAL.json": "2856eeba0e80000ba11c6fc43fe5ba0273fef0afab78b9555a93047abfb8bcf8",
+    "IMPLEMENTATION_HANDOFF.md": "fe1f0b46e741147192103652595b4b2f511b50c117a5444e54fe66586bd2af18",
+    "MANIFEST.json": "bee95e7e7f8f20935e9ae20dd50ccb2a7300b0432b6fa1439b4afa5e1e761cad",
+    "REFERENCES.bib": "be17b2713102c72ac7bf153bfd883f2e2471d15aae7703627d2b6327617f4520",
+    "RESEARCH_REPORT.md": "18636a16b8f16cfec11495db8a40d2738da427c44a23b98a6f18474542651e17",
+    "REUSE_MATRIX.json": "d6a2b3570cf20315a30d344d8ec947bbe0eb4af8b3e37901ae4898d751cfe7ba",
+    "RISK_REGISTER.md": "c2f8efcc8c51cb1c4af49ac1a448d005dff1953bbd816d8ddf2529fe407e1282",
+    "SOURCE_REGISTRY.json": "54d090f2217321cec30f2e49b28146cffae3886317ca2f0b7a052b805f8219f1"
+  },
+  "cases_NOT_RUN": 16,
+  "source_registry_entries": 48,
+  "bibtex_key_parity": true,
+  "missing_case_source_keys": {},
+  "schema_checks": [
+    {
+      "contract": "benchmarks.case-spec.v0.1",
+      "status": "NO_SCHEMA"
+    },
+    {
+      "contract": "benchmarks.result-record.v0.1",
+      "status": "NO_SCHEMA"
+    }
+  ],
+  "domain_probes": [
+    {
+      "id": "BM-AC-015 sorted comparison counts",
+      "actual": [
+        5120,
+        5120,
+        5120,
+        5120,
+        5120
+      ],
+      "expected": [
+        5120,
+        5120,
+        5120,
+        5120,
+        5120
+      ],
+      "pass": true
+    },
+    {
+      "id": "BM-AC-015 hashset counts",
+      "actual": [
+        [
+          false,
+          2000,
+          2000
+        ],
+        [
+          false,
+          2000,
+          2000
+        ],
+        [
+          false,
+          2000,
+          2000
+        ],
+        [
+          false,
+          2000,
+          2000
+        ],
+        [
+          false,
+          2000,
+          2000
+        ]
+      ],
+      "expected": [
+        [
+          false,
+          2000,
+          2000
+        ],
+        [
+          false,
+          2000,
+          2000
+        ],
+        [
+          false,
+          2000,
+          2000
+        ],
+        [
+          false,
+          2000,
+          2000
+        ],
+        [
+          false,
+          2000,
+          2000
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "BM-AC-015 quadratic counts",
+      "actual": [
+        [
+          false,
+          1999000
+        ],
+        [
+          false,
+          1999000
+        ],
+        [
+          false,
+          1999000
+        ],
+        [
+          false,
+          1999000
+        ],
+        [
+          false,
+          1999000
+        ]
+      ],
+      "expected": [
+        [
+          false,
+          1999000
+        ],
+        [
+          false,
+          1999000
+        ],
+        [
+          false,
+          1999000
+        ],
+        [
+          false,
+          1999000
+        ],
+        [
+          false,
+          1999000
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "Euler step halving error monotonicity",
+      "actual": [
+        0.0352223681975502,
+        0.017268196215363907,
+        0.008546496859612396,
+        0.0042512507581377035
+      ],
+      "expected": {
+        "strictly_decreasing": true
+      },
+      "pass": true
+    }
+  ],
+  "repository": "benchmarks",
+  "baseline": "836045b10de50c4f507cb1f443faa483ab896a36",
+  "status": "reserved",
+  "validation_level": "L0",
+  "license": "NOASSERTION"
+}
