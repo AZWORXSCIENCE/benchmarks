@@ -1,0 +1,647 @@
+[
+  {
+    "id": "BM-AC-001",
+    "contract_id": "benchmarks.case-spec.v0.1",
+    "category": "valid_benchmark_specification",
+    "input": {
+      "contract_id": "benchmarks.case-spec.v0.1",
+      "benchmark_id": "cs.search-sort.merge-sort-ops",
+      "spec_version": "0.1.0",
+      "case_spec_sha256": "PENDING_CANONICAL_HASH",
+      "category": "algorithmic_complexity",
+      "discipline": "computer-science",
+      "target_implementation": {
+        "repository": "computer-science",
+        "path": "concepts/search-sort/examples.py",
+        "symbol": "merge_sort",
+        "concept_id": "computer-science.algorithms.search-sort"
+      },
+      "implementation_revision": "4ccab318e8f1aa281124582bb27f1234d8101981",
+      "reference_implementation": {
+        "oracle_type": "analytical_function",
+        "repository": "computer-science",
+        "revision": "4ccab318e8f1aa281124582bb27f1234d8101981",
+        "path": "concepts/search-sort/examples.py",
+        "symbol": "comparison_sort_lower_bound"
+      },
+      "correctness_prerequisites": {
+        "gate_policy": "block_on_failure",
+        "required_checks": [
+          "permutation_equality",
+          "is_non_decreasing",
+          "equal_key_stability"
+        ]
+      },
+      "workload": {
+        "workload_id": "sorting-powers-of-two",
+        "description": "Deterministic sorted, reverse, random-seeded, and interleaved arrays for n in {8, 16, 64, 256, 1024}.",
+        "input_generator_type": "deterministic_recipe",
+        "equivalence_key": "cs-sort-n8-1024-seed20260901",
+        "max_input_size": 1024,
+        "parameters": [
+          {
+            "n": 8
+          },
+          {
+            "n": 16
+          },
+          {
+            "n": 64
+          },
+          {
+            "n": 256
+          },
+          {
+            "n": 1024
+          }
+        ]
+      },
+      "random_seed": {
+        "seed": 20260901,
+        "prng": "python.random.MT19937",
+        "python_hash_seed": "fixed:0"
+      },
+      "measurement_metrics": [
+        {
+          "metric_id": "merge_comparisons",
+          "kind": "deterministic_count",
+          "unit": "comparisons",
+          "deterministic": true,
+          "ci_gating_mode": "enforced"
+        },
+        {
+          "metric_id": "wall_clock_duration",
+          "kind": "wall_clock_time",
+          "unit": "s",
+          "deterministic": false,
+          "ci_gating_mode": "informational"
+        }
+      ],
+      "repeat_count": 5,
+      "process_count": 5,
+      "warmup_count": 1,
+      "resource_limits": {
+        "max_memory_mib": 128,
+        "max_cpu_threads": 1,
+        "allow_network": false,
+        "allow_filesystem_write": false
+      },
+      "timeout_s": 10.0,
+      "environment_requirements": {
+        "python_min_version": "3.11",
+        "numeric_precision": "IEEE-754-binary64",
+        "controlled_dedicated_host": false,
+        "gc_policy": "enabled",
+        "pin_single_thread_blas": true
+      },
+      "known_limitations": [
+        "Counts merge-loop key comparisons only; omits Python list-slicing allocations."
+      ]
+    },
+    "expected_outcome": {
+      "valid": true,
+      "expected_status": "SCHEMA_VALID"
+    },
+    "abs_tol": null,
+    "rel_tol": null
+  },
+  {
+    "id": "BM-AC-002",
+    "contract_id": "benchmarks.case-spec.v0.1",
+    "category": "valid_benchmark_specification",
+    "input": {
+      "contract_id": "benchmarks.case-spec.v0.1",
+      "benchmark_id": "engineering.system-modeling.euler-convergence",
+      "spec_version": "0.1.0",
+      "case_spec_sha256": "PENDING_CANONICAL_HASH",
+      "category": "convergence_analysis",
+      "discipline": "engineering",
+      "target_implementation": {
+        "repository": "engineering",
+        "path": "concepts/system-modeling/examples.py",
+        "symbol": "continuous_first_order_euler",
+        "concept_id": "engineering.fundamentals.system-modeling"
+      },
+      "implementation_revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "reference_implementation": {
+        "oracle_type": "analytical_function",
+        "repository": "engineering",
+        "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+        "path": "concepts/system-modeling/examples.py",
+        "symbol": "continuous_first_order_exact"
+      },
+      "correctness_prerequisites": {
+        "gate_policy": "block_on_failure",
+        "required_checks": [
+          "exact_oracle_boundary_t0_and_tau",
+          "all_outputs_finite_binary64"
+        ]
+      },
+      "workload": {
+        "workload_id": "euler-step-halving-T2s",
+        "description": "Fixed horizon T=2.0 s across dt_s in {0.5, 0.25, 0.125, 0.0625, 0.03125, 0.001}.",
+        "input_generator_type": "explicit_inline",
+        "equivalence_key": "eng-euler-T2-tau1",
+        "max_input_size": 4999,
+        "parameters": [
+          {
+            "x0": 0.0,
+            "u_const": 1.0,
+            "tau_s": 1.0,
+            "gain_k": 1.0,
+            "dt_s": 0.5,
+            "steps": 4
+          },
+          {
+            "x0": 0.0,
+            "u_const": 1.0,
+            "tau_s": 1.0,
+            "gain_k": 1.0,
+            "dt_s": 0.001,
+            "steps": 2000
+          }
+        ]
+      },
+      "measurement_metrics": [
+        {
+          "metric_id": "terminal_abs_error",
+          "kind": "numerical_error",
+          "unit": "1",
+          "deterministic": true,
+          "ci_gating_mode": "enforced"
+        },
+        {
+          "metric_id": "observed_convergence_order",
+          "kind": "convergence_order",
+          "unit": "1",
+          "deterministic": true,
+          "ci_gating_mode": "enforced"
+        }
+      ],
+      "repeat_count": 1,
+      "warmup_count": 0,
+      "resource_limits": {
+        "max_memory_mib": 128,
+        "max_cpu_threads": 1,
+        "allow_network": false,
+        "allow_filesystem_write": false
+      },
+      "timeout_s": 10.0,
+      "numerical_tolerances": {
+        "comparison_rule": "pep485_symmetric_finite",
+        "abs_tol": 0.0002,
+        "rel_tol": 0.001,
+        "zero_guard": 1e-12,
+        "expected_order_range": [
+          0.95,
+          1.06
+        ]
+      },
+      "known_limitations": [
+        "Verifies scalar constant-input ODE discretization only; not real-world validation."
+      ]
+    },
+    "expected_outcome": {
+      "valid": true,
+      "expected_status": "SCHEMA_VALID"
+    },
+    "abs_tol": 0.0002,
+    "rel_tol": 0.001
+  },
+  {
+    "id": "BM-AC-003",
+    "contract_id": "benchmarks.case-spec.v0.1",
+    "category": "missing_required_fields",
+    "input": {
+      "contract_id": "benchmarks.case-spec.v0.1",
+      "benchmark_id": "cs.search-sort.incomplete-spec",
+      "spec_version": "0.1.0",
+      "category": "algorithmic_complexity",
+      "discipline": "computer-science",
+      "target_implementation": {
+        "repository": "computer-science",
+        "path": "concepts/search-sort/examples.py",
+        "symbol": "merge_sort",
+        "concept_id": "computer-science.algorithms.search-sort"
+      }
+    },
+    "expected_outcome": {
+      "valid": false,
+      "expected_error": "FAILED_SCHEMA_INVALID",
+      "missing_fields": [
+        "case_spec_sha256",
+        "implementation_revision",
+        "correctness_prerequisites",
+        "workload",
+        "measurement_metrics",
+        "repeat_count",
+        "warmup_count",
+        "resource_limits",
+        "timeout_s",
+        "known_limitations"
+      ]
+    },
+    "abs_tol": null,
+    "rel_tol": null
+  },
+  {
+    "id": "BM-AC-004",
+    "contract_id": "benchmarks.case-spec.v0.1",
+    "category": "invalid_measurement_units",
+    "input": {
+      "measurement_metrics": [
+        {
+          "metric_id": "wall_clock_duration",
+          "kind": "wall_clock_time",
+          "unit": "sec",
+          "deterministic": false,
+          "ci_gating_mode": "informational"
+        },
+        {
+          "metric_id": "peak_heap",
+          "kind": "memory_peak",
+          "unit": "KB",
+          "deterministic": false,
+          "ci_gating_mode": "informational"
+        }
+      ]
+    },
+    "expected_outcome": {
+      "valid": false,
+      "expected_error": "FAILED_SCHEMA_INVALID"
+    },
+    "abs_tol": null,
+    "rel_tol": null
+  },
+  {
+    "id": "BM-AC-005",
+    "contract_id": "benchmarks.case-spec.v0.1",
+    "category": "unsupported_benchmark_category",
+    "input": {
+      "contract_id": "benchmarks.case-spec.v0.1",
+      "benchmark_id": "finance.hft.orderbook-latency",
+      "category": "financial_trading_latency",
+      "discipline": "computer-science"
+    },
+    "expected_outcome": {
+      "valid": false,
+      "expected_error": "FAILED_SCHEMA_INVALID"
+    },
+    "abs_tol": null,
+    "rel_tol": null
+  },
+  {
+    "id": "BM-AC-006",
+    "contract_id": "benchmarks.case-spec.v0.1",
+    "category": "invalid_workload_parameters",
+    "input": {
+      "test_variants": [
+        {
+          "target": "continuous_first_order_euler",
+          "params": {
+            "x0": 0.0,
+            "u_const": 1.0,
+            "tau_s": 1.0,
+            "gain_k": 1.0,
+            "dt_s": 0.001,
+            "steps": 5001
+          }
+        },
+        {
+          "target": "simulate_verlet_energy_drift",
+          "params": {
+            "length_m": 1.0,
+            "theta0_rad": 1.0471975512,
+            "dt": 0.04,
+            "n_steps": 500,
+            "g": 9.80665
+          }
+        }
+      ]
+    },
+    "expected_outcome": {
+      "valid": false,
+      "expected_error": "FAILED_SCHEMA_INVALID_OR_VALUE_ERROR"
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12
+  },
+  {
+    "id": "BM-AC-007",
+    "contract_id": "benchmarks.result-record.v0.1",
+    "category": "non_finite_numerical_values",
+    "input": {
+      "raw_json_text_invalid_samples": [
+        "{\"contract_id\": \"benchmarks.result-record.v0.1\", \"abs_error\": NaN}",
+        "{\"contract_id\": \"benchmarks.result-record.v0.1\", \"abs_error\": Infinity}"
+      ],
+      "runtime_non_finite_probe": "math.isfinite(float('nan')) == False"
+    },
+    "expected_outcome": {
+      "valid": false,
+      "expected_error": "FAILED_NON_FINITE"
+    },
+    "abs_tol": null,
+    "rel_tol": null
+  },
+  {
+    "id": "BM-AC-008",
+    "contract_id": "benchmarks.case-spec.v0.1",
+    "category": "invalid_repeat_count",
+    "input": {
+      "invalid_configurations": [
+        {
+          "repeat_count": 0,
+          "warmup_count": 0,
+          "has_timing_metric": false
+        },
+        {
+          "repeat_count": true,
+          "warmup_count": 0,
+          "has_timing_metric": false
+        },
+        {
+          "repeat_count": 3,
+          "warmup_count": 1,
+          "has_timing_metric": true
+        },
+        {
+          "repeat_count": 500,
+          "warmup_count": 1,
+          "has_timing_metric": true
+        },
+        {
+          "repeat_count": 5,
+          "warmup_count": -1,
+          "has_timing_metric": true
+        }
+      ]
+    },
+    "expected_outcome": {
+      "valid": false,
+      "expected_error": "FAILED_SCHEMA_INVALID"
+    },
+    "abs_tol": null,
+    "rel_tol": null
+  },
+  {
+    "id": "BM-AC-009",
+    "contract_id": "benchmarks.result-record.v0.1",
+    "category": "resource_limit_violations",
+    "input": {
+      "target_symbol": "has_duplicate_hashset_On_space",
+      "declared_limits": {
+        "max_input_size": 2000,
+        "max_memory_mib": 64,
+        "timeout_s": 5.0
+      },
+      "violation_scenarios": [
+        {
+          "scenario": "oversized_input",
+          "requested_input_length": 50000
+        },
+        {
+          "scenario": "timeout_exceeded",
+          "simulated_elapsed_s": 6.5
+        },
+        {
+          "scenario": "memory_exceeded",
+          "observed_peak_rss_mib": 96.0
+        }
+      ]
+    },
+    "expected_outcome": {
+      "valid": false,
+      "expected_statuses": [
+        "FAILED_RESOURCE_LIMIT",
+        "FAILED_TIMEOUT",
+        "FAILED_RESOURCE_LIMIT"
+      ],
+      "comparability_eligible": false
+    },
+    "abs_tol": null,
+    "rel_tol": null
+  },
+  {
+    "id": "BM-AC-010",
+    "contract_id": "benchmarks.result-record.v0.1",
+    "category": "failed_correctness_prerequisite",
+    "input": {
+      "benchmark_id": "cs.search-sort.merge-sort-ops",
+      "validation_result_ref": {
+        "contract_id": "validation.result-record.v0.1",
+        "result_id": "validation.cs.search-sort--simulated-failure",
+        "status": "FAILED",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "correctness_gate_result": {
+        "status": "FAILED",
+        "checks_evaluated": [
+          "permutation_equality",
+          "equal_key_stability"
+        ],
+        "failure_reason": "Simulated unstable output ordering on equal keys."
+      }
+    },
+    "expected_outcome": {
+      "execution_status": "FAILED_CORRECTNESS_GATE",
+      "comparability_eligible": false,
+      "timing_measurements_suppressed": true
+    },
+    "abs_tol": null,
+    "rel_tol": null
+  },
+  {
+    "id": "BM-AC-011",
+    "contract_id": "benchmarks.result-record.v0.1",
+    "category": "missing_environment_metadata",
+    "input": {
+      "contract_id": "benchmarks.result-record.v0.1",
+      "execution_status": "PASSED",
+      "timing_measurements": [
+        {
+          "metric_id": "wall_clock_duration",
+          "unit": "s",
+          "ci_gating_mode": "informational",
+          "raw_samples": [
+            0.0011,
+            0.0012,
+            0.0011,
+            0.0013,
+            0.0012
+          ]
+        }
+      ],
+      "execution_environment": null
+    },
+    "expected_outcome": {
+      "valid": false,
+      "expected_error": "FAILED_SCHEMA_INVALID"
+    },
+    "abs_tol": null,
+    "rel_tol": null
+  },
+  {
+    "id": "BM-AC-012",
+    "contract_id": "benchmarks.result-record.v0.1",
+    "category": "incompatible_comparison_environments",
+    "input": {
+      "record_a": {
+        "case_spec_sha256": "aaaa000000000000000000000000000000000000000000000000000000000001",
+        "input_configuration": {
+          "equivalence_key": "cs-dup-n2000-distinct"
+        },
+        "execution_environment": {
+          "cpu_architecture": "x86_64",
+          "os_name": "Linux",
+          "python_version": "3.12.16",
+          "environment_fingerprint_sha256": "env_hash_linux_x86_64"
+        }
+      },
+      "record_b": {
+        "case_spec_sha256": "aaaa000000000000000000000000000000000000000000000000000000000001",
+        "input_configuration": {
+          "equivalence_key": "cs-dup-n2000-distinct"
+        },
+        "execution_environment": {
+          "cpu_architecture": "arm64",
+          "os_name": "Darwin",
+          "python_version": "3.12.16",
+          "environment_fingerprint_sha256": "env_hash_macos_arm64"
+        }
+      }
+    },
+    "expected_outcome": {
+      "comparison_allowed": false,
+      "expected_status": "ABORTED_ENVIRONMENT_MISMATCH"
+    },
+    "abs_tol": null,
+    "rel_tol": null
+  },
+  {
+    "id": "BM-AC-013",
+    "contract_id": "benchmarks.result-record.v0.1",
+    "category": "numerical_tolerance_violations",
+    "input": {
+      "target_symbol": "continuous_first_order_euler",
+      "params": {
+        "x0": 0.0,
+        "u_const": 1.0,
+        "tau_s": 1.0,
+        "gain_k": 1.0,
+        "dt_s": 2.5,
+        "steps": 20
+      },
+      "declared_tolerances": {
+        "comparison_rule": "pep485_symmetric_finite",
+        "abs_tol": 0.001,
+        "rel_tol": 0.001,
+        "zero_guard": 1e-12
+      }
+    },
+    "expected_outcome": {
+      "execution_status": "FAILED_TOLERANCE",
+      "comparability_eligible": false
+    },
+    "abs_tol": 0.001,
+    "rel_tol": 0.001
+  },
+  {
+    "id": "BM-AC-014",
+    "contract_id": "benchmarks.result-record.v0.1",
+    "category": "missing_execution_evidence",
+    "input": {
+      "contract_id": "benchmarks.result-record.v0.1",
+      "result_id": "physics.pendulum.verlet--missing-evidence",
+      "execution_status": "PASSED",
+      "correctness_gate_result": {
+        "status": "PASSED",
+        "checks_evaluated": [
+          "finite_outputs"
+        ],
+        "failure_reason": null
+      },
+      "execution_evidence": null
+    },
+    "expected_outcome": {
+      "valid": false,
+      "expected_error": "FAILED_SCHEMA_INVALID"
+    },
+    "abs_tol": null,
+    "rel_tol": null
+  },
+  {
+    "id": "BM-AC-015",
+    "contract_id": "benchmarks.result-record.v0.1",
+    "category": "deterministic_metric_reproducibility",
+    "input": {
+      "workloads": [
+        {
+          "symbol": "merge_sort",
+          "n": 1024,
+          "distribution": "sorted_ascending",
+          "repeats": 5
+        },
+        {
+          "symbol": "merge_sort",
+          "n": 1024,
+          "distribution": "worst_case_interleaved",
+          "repeats": 5
+        },
+        {
+          "symbol": "has_duplicate_hashset_On_space",
+          "n": 2000,
+          "distribution": "all_distinct",
+          "repeats": 5
+        },
+        {
+          "symbol": "has_duplicate_quadratic_O1_space",
+          "n": 2000,
+          "distribution": "all_distinct",
+          "repeats": 5
+        }
+      ]
+    },
+    "expected_outcome": {
+      "expected_exact_counts": {
+        "merge_sort_sorted_n1024_comparisons": 5120,
+        "merge_sort_worst_n1024_comparisons": 9217,
+        "hashset_distinct_n2000_probes": 2000,
+        "hashset_distinct_n2000_aux_elements": 2000,
+        "quadratic_distinct_n2000_comparisons": 1999000
+      },
+      "repeat_variance_zero": true
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0
+  },
+  {
+    "id": "BM-AC-016",
+    "contract_id": "benchmarks.case-spec.v0.1",
+    "category": "informational_timing_policy_enforcement",
+    "input": {
+      "measurement_metrics": [
+        {
+          "metric_id": "wall_clock_duration",
+          "kind": "wall_clock_time",
+          "unit": "s",
+          "deterministic": false,
+          "ci_gating_mode": "enforced"
+        }
+      ],
+      "environment_requirements": {
+        "python_min_version": "3.11",
+        "numeric_precision": "IEEE-754-binary64",
+        "controlled_dedicated_host": false,
+        "gc_policy": "enabled",
+        "pin_single_thread_blas": true
+      }
+    },
+    "expected_outcome": {
+      "valid": false,
+      "expected_error": "FAILED_SCHEMA_INVALID"
+    },
+    "abs_tol": null,
+    "rel_tol": null
+  }
+]

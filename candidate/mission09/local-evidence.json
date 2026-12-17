@@ -1,0 +1,59 @@
+{
+  "status": "candidate-local-pass",
+  "case_count": 16,
+  "tests_passed": 19,
+  "failed": 0,
+  "skipped": 0,
+  "test_names": [
+    "test_BM_AC_001 (test_mission09.Acceptance.test_BM_AC_001)",
+    "test_BM_AC_002 (test_mission09.Acceptance.test_BM_AC_002)",
+    "test_BM_AC_003 (test_mission09.Acceptance.test_BM_AC_003)",
+    "test_BM_AC_004 (test_mission09.Acceptance.test_BM_AC_004)",
+    "test_BM_AC_005 (test_mission09.Acceptance.test_BM_AC_005)",
+    "test_BM_AC_006 (test_mission09.Acceptance.test_BM_AC_006)",
+    "test_BM_AC_007 (test_mission09.Acceptance.test_BM_AC_007)",
+    "test_BM_AC_008 (test_mission09.Acceptance.test_BM_AC_008)",
+    "test_BM_AC_009 (test_mission09.Acceptance.test_BM_AC_009)",
+    "test_BM_AC_010 (test_mission09.Acceptance.test_BM_AC_010)",
+    "test_BM_AC_011 (test_mission09.Acceptance.test_BM_AC_011)",
+    "test_BM_AC_012 (test_mission09.Acceptance.test_BM_AC_012)",
+    "test_BM_AC_013 (test_mission09.Acceptance.test_BM_AC_013)",
+    "test_BM_AC_014 (test_mission09.Acceptance.test_BM_AC_014)",
+    "test_BM_AC_015 (test_mission09.Acceptance.test_BM_AC_015)",
+    "test_BM_AC_016 (test_mission09.Acceptance.test_BM_AC_016)",
+    "test_no_fabricated_evidence (test_mission09.SchemaRepair.test_no_fabricated_evidence)",
+    "test_no_unrun_samples (test_mission09.SchemaRepair.test_no_unrun_samples)",
+    "test_not_run_record_and_producer_mapping (test_mission09.SchemaRepair.test_not_run_record_and_producer_mapping)"
+  ],
+  "command": "python -B -m unittest -v",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "dependency_local_rpds_py": "2026.6.3",
+  "dependency_ci_rpds_py": "2026.5.1 (Core pin)",
+  "pinned_domain_files": {
+    "engineering/concepts/system-modeling/examples.py": {
+      "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "sha256": "a710f81e5fb656e3546f6a242f50981fabc068d66b97a408f7a36dc160ddca7b"
+    },
+    "physics/concepts/simple-pendulum/examples.py": {
+      "revision": "bd667b13729a9453057008b7325aedb71e62f21d",
+      "sha256": "62128fe47b7ce4d8913c10bf4117ee7fd12faf9214341f731aad95f92c93ec23"
+    },
+    "computer-science/concepts/search-sort/examples.py": {
+      "revision": "4ccab318e8f1aa281124582bb27f1234d8101981",
+      "sha256": "dbe80ab99df976504b869792e672403f41abff5fcbe5bdc3f04d0cd84e07dadc"
+    },
+    "computer-science/concepts/complexity/examples.py": {
+      "revision": "4ccab318e8f1aa281124582bb27f1234d8101981",
+      "sha256": "b4742eb62560c84aa335504a00c7e7313f1b19b517fe438c7003fc6d844eae8c"
+    }
+  },
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "rights_review": "pending",
+  "human_scientific_review": "pending",
+  "limits": [
+    "Test scenarios adapted from Gemini structured inputs; expected-negative outcomes count as passing assertions, not successful model runs.",
+    "No third-party source copied; checkout and check pinned source bytes for test-only execution.",
+    "No claim of independent reproduction, empirical validation, or release."
+  ]
+}

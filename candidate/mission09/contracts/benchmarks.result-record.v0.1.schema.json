@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "benchmarks.result-record.v0.1"
+    },
+    "benchmark_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+\\.[a-z0-9-]+$"
+    },
+    "case_spec_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "implementation_revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "known_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "result_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_spec_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_status": {
+      "enum": [
+        "NOT_RUN",
+        "PASSED",
+        "FAILED_CORRECTNESS_GATE",
+        "FAILED_TOLERANCE",
+        "FAILED_RESOURCE_LIMIT",
+        "FAILED_TIMEOUT",
+        "FAILED_NON_FINITE",
+        "FAILED_SCHEMA_INVALID",
+        "FAILED_RUNTIME_ERROR",
+        "ABORTED_ENVIRONMENT_MISMATCH"
+      ]
+    },
+    "comparability_eligible": {
+      "type": "boolean"
+    },
+    "validation_result_ref": {
+      "type": "object",
+      "properties": {
+        "contract_id": {
+          "const": "validation.result-record.v0.1"
+        },
+        "result_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "SKIP",
+            "ERROR",
+            "NOT_RUN"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "contract_id",
+        "result_id",
+        "status",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "correctness_gate_result": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "PASSED",
+            "FAILED",
+            "NOT_RUN"
+          ]
+        },
+        "checks_evaluated": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "failure_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "checks_evaluated",
+        "failure_reason"
+      ],
+      "additionalProperties": false
+    },
+    "input_configuration": {
+      "type": "object"
+    },
+    "execution_environment": {
+      "type": "object"
+    },
+    "deterministic_metrics": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "numerical_errors": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "timing_measurements": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "resource_consumption": {
+      "type": "object"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "execution_evidence": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started_utc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finished_utc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "harness_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "command",
+        "started_utc",
+        "finished_utc",
+        "harness_revision",
+        "artifact_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "reproducibility_metadata": {
+      "type": "object",
+      "properties": {
+        "validation_level": {
+          "const": "L0"
+        },
+        "license_status": {
+          "const": "NOASSERTION"
+        },
+        "acm_claim_scope": {
+          "enum": [
+            "not_executed",
+            "repeatability_only"
+          ]
+        },
+        "ai_assisted_generation": {
+          "type": "boolean"
+        },
+        "human_reviewer": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "validation_level",
+        "license_status",
+        "acm_claim_scope",
+        "ai_assisted_generation",
+        "human_reviewer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "contract_id",
+    "benchmark_id",
+    "case_spec_sha256",
+    "implementation_revision",
+    "known_limitations",
+    "result_id",
+    "case_spec_version",
+    "execution_status",
+    "comparability_eligible",
+    "correctness_gate_result",
+    "input_configuration",
+    "deterministic_metrics",
+    "warnings",
+    "reproducibility_metadata"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "const": "NOT_RUN"
+          }
+        },
+        "required": [
+          "execution_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "comparability_eligible": {
+            "const": false
+          },
+          "deterministic_metrics": {
+            "maxItems": 0
+          },
+          "correctness_gate_result": {
+            "properties": {
+              "status": {
+                "const": "NOT_RUN"
+              }
+            }
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "execution_evidence"
+              ]
+            },
+            {
+              "required": [
+                "timing_measurements"
+              ]
+            },
+            {
+              "required": [
+                "numerical_errors"
+              ]
+            },
+            {
+              "required": [
+                "resource_consumption"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "not": {
+              "const": "NOT_RUN"
+            }
+          }
+        },
+        "required": [
+          "execution_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "execution_evidence",
+          "execution_environment"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "comparability_eligible": {
+            "const": true
+          }
+        },
+        "required": [
+          "comparability_eligible"
+        ]
+      },
+      "then": {
+        "properties": {
+          "execution_status": {
+            "const": "PASSED"
+          },
+          "correctness_gate_result": {
+            "properties": {
+              "status": {
+                "const": "PASSED"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
