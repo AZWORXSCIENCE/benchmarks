@@ -46,3 +46,18 @@ def validation_reference(raw,expected_sha256):
     if record['status']=='PASS':
         require(bool(record.get('execution_evidence')) and bool(record.get('executed_at_utc')) and bool(record.get('execution_environment')),'FAILED_SCHEMA_INVALID')
     return {'contract_id':record['contract_id'],'result_id':record['execution_id'],'status':record['status'],'sha256':expected_sha256}
+
+def bounded_measure(call, kwargs, limits, *, input_size, validation_status, gate_status):
+    """Measure one trusted workload only; no ranking or correctness claim."""
+    from resource_worker import bounded_call
+    import time
+    if type(input_size) is not int or not 0<=input_size<=limits['max_input_size']:
+        return {'execution_status':'FAILED_RESOURCE_LIMIT'}
+    gate=correctness_gate(validation_status,gate_status)
+    if gate["execution_status"]!="READY":return gate
+    start=time.monotonic()
+    try:
+        value=bounded_call(call,kwargs,timeout_s=limits['timeout_s'],memory_mib=limits['max_memory_mib'])
+    except ContractError as e:
+        return {'execution_status':'FAILED_TIMEOUT' if e.code=='TIME_LIMIT_EXCEEDED' else 'FAILED_RESOURCE_LIMIT' if e.code.endswith('LIMIT_EXCEEDED') else 'FAILED_EXECUTION','error':e.code}
+    return {'execution_status':'MEASURED','value':value,'wall_elapsed_s':time.monotonic()-start,'comparability_eligible':False}
