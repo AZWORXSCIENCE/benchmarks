@@ -327,6 +327,242 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "input_configuration": {
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "const": "bounded-runner-v1"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "execution_environment",
+          "execution_evidence"
+        ],
+        "properties": {
+          "comparability_eligible": {
+            "const": false
+          },
+          "execution_status": {
+            "not": {
+              "const": "NOT_RUN"
+            }
+          },
+          "input_configuration": {
+            "type": "object",
+            "properties": {
+              "profile": {
+                "const": "bounded-runner-v1"
+              },
+              "workload_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "equivalence_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "profile",
+              "workload_id",
+              "equivalence_key",
+              "source_sha256"
+            ],
+            "additionalProperties": false
+          },
+          "deterministic_metrics": {
+            "items": {
+              "type": "object",
+              "properties": {
+                "metric_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "workload_key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "metric_id",
+                "unit",
+                "workload_key",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "numerical_errors": {
+            "items": {
+              "type": "object",
+              "properties": {
+                "metric_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "workload_key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "metric_id",
+                "unit",
+                "workload_key",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "timing_measurements": {
+            "items": {
+              "type": "object",
+              "properties": {
+                "metric_id": {
+                  "const": "wall_clock_duration"
+                },
+                "unit": {
+                  "const": "s"
+                },
+                "ci_gating_mode": {
+                  "const": "informational"
+                },
+                "workload_key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "raw_samples": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 100,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "median": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "metric_id",
+                "unit",
+                "ci_gating_mode",
+                "workload_key",
+                "raw_samples",
+                "median",
+                "min",
+                "max"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "execution_status": {
+                  "const": "PASSED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "correctness_gate_result": {
+                  "properties": {
+                    "status": {
+                      "const": "PASSED"
+                    },
+                    "failure_reason": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "deterministic_metrics": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "correctness_gate_result": {
+                  "properties": {
+                    "status": {
+                      "const": "FAILED"
+                    },
+                    "failure_reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "deterministic_metrics": {
+                  "maxItems": 0
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "timing_measurements"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "numerical_errors"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "resource_consumption"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
     }
   ]
 }

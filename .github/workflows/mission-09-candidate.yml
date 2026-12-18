@@ -35,6 +35,19 @@ jobs:
         run: python3 -m pip install --disable-pip-version-check -r candidate/mission09/requirements.txt
       - name: Execute candidate acceptance and regression cases
         env:
+          PYTHONHASHSEED: "0"
           AZWORX_ANCHORS: ${{ github.workspace }}/.ci-anchors
         working-directory: candidate/mission09
         run: python3 -B -m unittest -v
+      - name: Execute approved runner cases and verify evidence readback
+        env:
+          PYTHONHASHSEED: "0"
+          AZWORX_ANCHORS: ${{ github.workspace }}/.ci-anchors
+          HARNESS_REVISION: ${{ github.sha }}
+        working-directory: candidate/mission09
+        run: |
+          set -euo pipefail
+          for case in cs.search-sort.merge-sort-ops engineering.system-modeling.euler-convergence; do
+            python3 -B runner.py --case "$case" --harness-revision "$HARNESS_REVISION" > "$RUNNER_TEMP/$case.json"
+            CASE_ID="$case" BUNDLE="$RUNNER_TEMP/$case.json" python3 -B -c 'import os; from pathlib import Path; from runner import CASES, verify_bundle; from support import strict_load; b=strict_load(Path(os.environ["BUNDLE"]).read_bytes()); r=verify_bundle(CASES[os.environ["CASE_ID"]],b["result"],b["evidence"]); print(r["benchmark_id"],r["execution_status"],r["execution_evidence"]["artifact_sha256"])'
+          done
