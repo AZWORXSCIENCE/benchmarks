@@ -1,0 +1,18 @@
+{
+  "engineering/concepts/system-modeling/examples.py": {
+    "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+    "sha256": "a710f81e5fb656e3546f6a242f50981fabc068d66b97a408f7a36dc160ddca7b"
+  },
+  "physics/concepts/simple-pendulum/examples.py": {
+    "revision": "bd667b13729a9453057008b7325aedb71e62f21d",
+    "sha256": "62128fe47b7ce4d8913c10bf4117ee7fd12faf9214341f731aad95f92c93ec23"
+  },
+  "computer-science/concepts/search-sort/examples.py": {
+    "revision": "4ccab318e8f1aa281124582bb27f1234d8101981",
+    "sha256": "dbe80ab99df976504b869792e672403f41abff5fcbe5bdc3f04d0cd84e07dadc"
+  },
+  "computer-science/concepts/complexity/examples.py": {
+    "revision": "4ccab318e8f1aa281124582bb27f1234d8101981",
+    "sha256": "b4742eb62560c84aa335504a00c7e7313f1b19b517fe438c7003fc6d844eae8c"
+  }
+}
