@@ -36,7 +36,7 @@ def source(spec,anchors):
 def environment():
     env={'cpu_architecture':platform.machine(),'os_name':platform.system(),'python_version':platform.python_version(),
          'numeric_precision':'IEEE-754-binary64','os_release':platform.release(),'python_implementation':platform.python_implementation(),
-         'execution_profile':PROFILE,'gc_policy':'enabled','host_controlled':False}
+         'execution_profile':PROFILE,'gc_policy':'enabled','host_controlled':False,'python_hash_seed':os.environ.get('PYTHONHASHSEED'),'hash_randomization':bool(sys.flags.hash_randomization)}
     env['environment_fingerprint_sha256']=digest(canonical(env))
     return env
 
@@ -45,6 +45,8 @@ def run_case(spec,anchors,*,harness_revision):
     require(spec==CASES.get(spec['benchmark_id']),'UNSUPPORTED_CASE','Only exact approved fixture cases are executable')
     require(issha(harness_revision,40),'FAILED_SCHEMA_INVALID')
     require(sys.platform=='linux' and sys.version_info>=(3,11) and sys.float_info.mant_dig==53,'UNSUPPORTED_ENVIRONMENT')
+    if spec['benchmark_id'].startswith('cs.'):
+        require(os.environ.get('PYTHONHASHSEED')=='0' and not sys.flags.hash_randomization,'UNSUPPORTED_ENVIRONMENT','Start Python with PYTHONHASHSEED=0')
     from gc import isenabled
     require(isenabled(),'UNSUPPORTED_ENVIRONMENT','GC must remain enabled')
     limits=spec['resource_limits'];require(limits['max_cpu_threads']==1 and not limits['allow_network'] and not limits['allow_filesystem_write'],'UNSUPPORTED_ENVIRONMENT')

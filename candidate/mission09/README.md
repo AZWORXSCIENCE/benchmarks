@@ -6,7 +6,7 @@ Engineering draft only; repository remains reserved, L0, NOASSERTION. Conditiona
 
 ## Run
 
-Use Python 3.12+; install the same structural validator dependencies as Core. Set AZWORX_ANCHORS to a directory containing the pinned repository checkouts under their repository names. From this directory run **python -B -m unittest -v**. The GitHub workflow performs the pinned checkouts.
+Use Python 3.12+; install the same structural validator dependencies as Core. Set PYTHONHASHSEED=0 before Python starts, and AZWORX_ANCHORS to a directory containing the pinned repository checkouts under their repository names. From this directory run **python -B -m unittest -v**. The GitHub workflow performs the pinned checkouts.
 
 ## Limits
 
@@ -24,6 +24,7 @@ Linux trusted-callable worker now uses OS address-space and output file ceilings
 Execute either exact approved signed fixture by ID. Domain implementation bytes are verified against the local pinned hash before execution. The runner uses sequential bounded workers, a whole-case deadline, explicit independent correctness checks, deterministic input hashes, repeated operation counts, informational wall samples and an Euler convergence check. It produces a schema-checked result plus a separately canonical-hashed evidence object. `verify_bundle` checks the record against the signed case and evidence, recomputes derived metrics, checks input digests and rejects disallowed values. Failure suppresses measurement output. Hashes are fixity checks, not authentication or proof of scientific truth.
 
 ```sh
+export PYTHONHASHSEED=0
 export AZWORX_ANCHORS=/path/to/pinned/checkouts
 python -B runner.py --case cs.search-sort.merge-sort-ops --harness-revision "$(git rev-parse HEAD)"
 python -B runner.py --case engineering.system-modeling.euler-convergence --harness-revision "$(git rev-parse HEAD)"
