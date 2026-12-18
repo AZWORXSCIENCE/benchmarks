@@ -64,3 +64,11 @@ class SchemaRepair(unittest.TestCase):
     def test_no_unrun_samples(self):
         x=self.example();x['deterministic_metrics']=[{'value':42}]
         expect_error('SCHEMA_INVALID',validate_result,x)
+    def test_raw_producer_reference(self):
+        raw=canonical({'contract_id':'validation.result-record.v0.1','execution_id':'not-executed-research-proposal','status':'NOT_RUN'})
+        ref=validation_reference(raw,digest(raw))
+        assert ref['result_id']=='not-executed-research-proposal'
+        assert correctness_gate(ref['status'],'PASSED')['execution_status']=='FAILED_CORRECTNESS_GATE'
+        expect_error('FAILED_SCHEMA_INVALID',validation_reference,raw+b' ',digest(raw))
+        bad=canonical({'contract_id':'validation.result-record.v0.1','execution_id':'no-evidence','status':'PASS'})
+        expect_error('FAILED_SCHEMA_INVALID',validation_reference,bad,digest(bad))

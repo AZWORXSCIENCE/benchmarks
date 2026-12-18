@@ -38,3 +38,11 @@ def resource_status(limits,*,length=0,elapsed=0,memory=0):
 def numerical_status(actual,expected,tol):
     finite(actual);finite(expected)
     return 'PASSED' if math.isclose(actual,expected,abs_tol=tol['abs_tol'],rel_tol=tol['rel_tol']) else 'FAILED_TOLERANCE'
+def validation_reference(raw,expected_sha256):
+    """Reference exact bytes; a NOT_RUN or failed producer is never a correctness pass."""
+    require(isinstance(raw,bytes) and issha(expected_sha256) and digest(raw)==expected_sha256,'FAILED_SCHEMA_INVALID')
+    record=strict_load(raw)
+    require(record.get('contract_id')=='validation.result-record.v0.1' and isinstance(record.get('execution_id'),str) and record['execution_id'] and record.get('status') in ('PASS','FAIL','SKIP','ERROR','NOT_RUN'),'FAILED_SCHEMA_INVALID')
+    if record['status']=='PASS':
+        require(bool(record.get('execution_evidence')) and bool(record.get('executed_at_utc')) and bool(record.get('execution_environment')),'FAILED_SCHEMA_INVALID')
+    return {'contract_id':record['contract_id'],'result_id':record['execution_id'],'status':record['status'],'sha256':expected_sha256}

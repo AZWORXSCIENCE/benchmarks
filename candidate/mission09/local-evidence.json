@@ -1,7 +1,7 @@
 {
   "status": "candidate-local-pass",
   "case_count": 16,
-  "tests_passed": 19,
+  "tests_passed": 20,
   "failed": 0,
   "skipped": 0,
   "test_names": [
@@ -23,7 +23,8 @@
     "test_BM_AC_016 (test_mission09.Acceptance.test_BM_AC_016)",
     "test_no_fabricated_evidence (test_mission09.SchemaRepair.test_no_fabricated_evidence)",
     "test_no_unrun_samples (test_mission09.SchemaRepair.test_no_unrun_samples)",
-    "test_not_run_record_and_producer_mapping (test_mission09.SchemaRepair.test_not_run_record_and_producer_mapping)"
+    "test_not_run_record_and_producer_mapping (test_mission09.SchemaRepair.test_not_run_record_and_producer_mapping)",
+    "test_raw_producer_reference (test_mission09.SchemaRepair.test_raw_producer_reference)"
   ],
   "command": "python -B -m unittest -v",
   "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
