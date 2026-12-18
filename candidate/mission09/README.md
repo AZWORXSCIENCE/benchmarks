@@ -15,3 +15,6 @@ Deterministic counter/repeat tests and structural correctness/record gates. Reso
 Cross-lane artifact references remain versioned; validation producer status PASS/FAIL/SKIP/ERROR/NOT_RUN is accepted by Benchmark reference schema, while benchmark execution status is separate. Benchmark uses producer execution_id as result_id and checks raw artifact SHA-256 before forming a reference. Raw artifact SHA-256 differs from benchmark canonical self-hash (exclude digest field before computing). Human rights/scientific clearance remains pending. Do not deploy or release. Prior domain and Core source is unchanged.
 
 AI assistance: Gemini research inputs; ChatGPT authored implementation and tests, corrected fixture adaptation to preserve required fields, and executed local tests. No external source text copied. No license grant.
+
+## Bounded-worker follow-up
+Linux trusted-callable worker now uses OS address-space and output file ceilings plus a parent-enforced wall deadline with kill and reap. Tests execute real timeout, memory allocation rejection and output rejection. This is not an untrusted-code sandbox, a descendant-process isolation guarantee, or measured peak RSS.
